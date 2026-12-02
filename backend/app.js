@@ -33,8 +33,8 @@ const authLimiter = rateLimit({
 app.use("/api/auth", authLimiter, authRoutes);
 
 const MD_DBR =
-  process.env.MONGODB_URI ||
-  "REMOVED";
+  process.env.MONGODB_URI
+  
 mongoose
   .connect(MD_DBR)
   .then(() => console.log("MongoDB Connected"))

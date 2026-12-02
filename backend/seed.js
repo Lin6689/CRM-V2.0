@@ -7,7 +7,7 @@ require("dotenv").config();
 
 const SUPER_ADMIN = {
   name: "Super Admin",
-  email: "",
+  email: "admin@crm.com",
   password: "Admin@123",
   businessName: "CRM HQ",
 };
@@ -35,21 +35,15 @@ const CLIENTS = [
   businessName: "Shop Name",
   address: "Shop Address",
 },
-{
-  name: "ketands",
-  email: "ketands@gmail.com",
-  password: "Ketannsd@123",
-  businessName: "Shop Name",
-  address: "Shop Address",
-},
 
 ];
 
 (async () => {
-  await mongoose.connect(
-    process.env.MONGODB_URI ||
-      "REMOVED"
-  );
+  if (!process.env.MONGODB_URI) {
+    console.error("MONGODB_URI missing in .env");
+    process.exit(1);
+  }
+  await mongoose.connect(process.env.MONGODB_URI);
 
   // Super admin (sirf ek baar banega)
   const saHash = await bcrypt.hash(SUPER_ADMIN.password, 10);
@@ -60,11 +54,11 @@ const CLIENTS = [
       passwordHash: saHash,
       businessName: SUPER_ADMIN.businessName,
       role: "superadmin",
+      businessId: new mongoose.Types.ObjectId(),
     },
     { upsert: true, new: true }
   );
-  sa.businessId = sa._id;
-  await sa.save();
+  if (!sa.businessId) { sa.businessId = sa._id; await sa.save(); }
   console.log(`Super admin ready: ${SUPER_ADMIN.email} / ${SUPER_ADMIN.password}`);
 
   // Clients
