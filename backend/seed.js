@@ -7,8 +7,8 @@ require("dotenv").config();
 
 const SUPER_ADMIN = {
   name: "Super Admin",
-  email: "admin@crm.com",
-  password: "Admin@123",
+  email: process.env.ADMIN_EMAIL,
+  password: process.env.ADMIN_PASSWORD,
   businessName: "CRM HQ",
 };
 
@@ -59,7 +59,7 @@ const CLIENTS = [
     { upsert: true, new: true }
   );
   if (!sa.businessId) { sa.businessId = sa._id; await sa.save(); }
-  console.log(`Super admin ready: ${SUPER_ADMIN.email} / ${SUPER_ADMIN.password}`);
+  console.log(`Super admin ready: ${SUPER_ADMIN.email}`);
 
   // Clients
   for (const c of CLIENTS) {
